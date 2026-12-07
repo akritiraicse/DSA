@@ -1,22 +1,20 @@
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
-        int n=nums.size();
-        vector<int> PS(n,0);
-        PS[0]=nums[0];
-        int count=0;
-        for(int i=1;i<n;i++){
-            PS[i]=PS[i-1]+nums[i];
+        unordered_map<int, int> mp;
+        mp[0] = 1;
+
+        int sum = 0, count = 0;
+
+        for (int x : nums) {
+            sum += x;
+
+            if (mp.count(sum - k))
+                count += mp[sum - k];
+
+            mp[sum]++;
         }
-        unordered_map<int,int> m;
-        for(int j=0;j<n;j++){
-            if(PS[j]==k) count++;
-            int val=PS[j]-k;
-            if(m.find(val)!=m.end()){
-                count+=m[val];
-            }
-            m[PS[j]]++;
-        }
+
         return count;
     }
 };
